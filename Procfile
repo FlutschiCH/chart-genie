@@ -1,0 +1,1 @@
+web: (cd backend/user_projects/default_project && npm install && npm run dev &) && gunicorn -k geventwebsocket.gunicorn.workers.GeventWebSocketWorker backend.app:app

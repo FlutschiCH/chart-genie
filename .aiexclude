@@ -1,0 +1,7 @@
+# Ignore the master_engine cache directories
+
+**/backend/user_projects/master_engine/.project_cache/**
+
+# Or, if you want to ignore ALL tw_cache folders anywhere in the project:
+
+**/.project_cache/**

@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 10%; /* Dark charcoal */
+    --foreground: 210 20% 98%; /* Off-white */
+    --card: 220 12% 13%; /* Slightly lighter dark for cards */
+    --card-foreground: 210 20% 98%;
+    --popover: 220 12% 13%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 260 80% 60%; /* Muted purple */
+    --primary-foreground: 210 20% 98%;
+    --secondary: 240 40% 30%; /* Desaturated blue-purple */
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 15% 25%; /* Dark gray for subtle elements */
+    --muted-foreground: 215 10% 60%; /* Lighter gray for muted text */
+    --accent: 200 80% 50%; /* Electric blue */
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 220 10% 20%; /* Subtle dark gray border */
+    --input: 220 10% 18%; /* Darker input background */
+    --ring: 260 80% 60%; /* Primary color for focus ring */
+    --radius: 0.75rem; /* Rounded-xl */
+
+    /* Custom gradient colors for animation */
+    --gradient-color-1: 260 80% 60%; /* Purple */
+    --gradient-color-2: 200 80% 50%; /* Blue */
+    --gradient-color-3: 120 60% 50%; /* Green */
+    --gradient-color-4: 0 80% 60%; /* Red */
+  }
+
+  .dark {
+    /* Already defined by :root, as it's a dark theme */
+    --background: 220 14% 10%;
+    --foreground: 210 20% 98%;
+    --card: 220 12% 13%;
+    --card-foreground: 210 20% 98%;
+    --popover: 220 12% 13%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 260 80% 60%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 240 40% 30%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 15% 25%;
+    --muted-foreground: 215 10% 60%;
+    --accent: 200 80% 50%;
+    --accent-foreground: 210 20% 98%;
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 220 10% 20%;
+    --input: 220 10% 18%;
+    --ring: 260 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Animated Mesh Gradient Background */
+body {
+  overflow: hidden; /* Prevent scrollbars from gradient overflow */
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+      circle at 10% 20%,
+      hsl(var(--gradient-color-1)) 0%,
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      hsl(var(--gradient-color-2)) 0%,
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 30% 70%,
+      hsl(var(--gradient-color-3)) 0%,
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 70% 30%,
+      hsl(var(--gradient-color-4)) 0%,
+      transparent 25%
+    );
+  background-size: 200% 200%;
+  animation: moveGradient 30s linear infinite alternate;
+  z-index: -1; /* Ensure it stays behind content */
+  opacity: 0.2; /* Subtle opacity */
+}
+
+@keyframes moveGradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
